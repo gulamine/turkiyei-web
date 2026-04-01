@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="tr">
+ <head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Türkiye İş Rehberi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ 
+ <body class="bg-gray-50">
+  <div id="app" class="w-full h-full  bg-white"><!-- Header -->
+   <header class="bg-gradient-to-r from-blue-600 to-blue-800 text-white sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+     <h1 class="text-2xl font-bold">🏢 Türkiye İş Rehberi</h1>
+     <div class="flex gap-2"><button onclick="toggleForm()" class="bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition">➕ İşletme Ekle</button> <button onclick="toggleAdsPanel()" class="bg-yellow-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-yellow-600 transition">📢 Reklam Yöneticisi</button> <button onclick="toggleAdminPanel()" class="bg-red-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-700 transition">🔐 Admin Panel</button>
+        <!-- FLOAT MENU BURADA -->
+<div id="floatMenu" style="position:fixed; bottom:20px; right:20px; z-index:99999;">
+ ...
+     </div>
+    </div>
+    <!-- 7/24 İletişim -->
+<div class="text-right space-y-1">
+  <!-- Telefon -->
+  <a href="tel:+905384450648" class="text-green-300 hover:underline font-semibold">
+    📞 +90 538 445 06 48
+  </a><br>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/905384450648" target="_blank" class="text-green-400 hover:underline font-semibold">
+    💬 WhatsApp
+  </a><br>
+
+  <!-- Email -->
+  <a href="mailto:info@isrehberi.com" class="text-blue-300 hover:underline font-semibold">
+    📧 info@isrehberi.com
+  </a>
+</div>
+
+   </header><!-- Billboard Section -->
+   <section class="bg-gradient-to-r from-purple-500 to-pink-500 text-white py-6">
+    <div class="max-w-7xl mx-auto">
+     <style>
+       @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(255,255,255,0.4); } 50% { box-shadow: 0 0 40px rgba(255,255,255,0.8); } }
+       @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+       #billboard { animation: pulse-glow 2s ease-in-out infinite, float 3s ease-in-out infinite; }
+     </style>
+     <div id="billboard" class="text-center p-10 bg-black bg-opacity-25 rounded-2xl backdrop-blur-md border-2 border-white border-opacity-40 relative overflow-hidden">
+      <div class="absolute -top-10 -right-10 opacity-20 text-9xl">
+       🎪
+      </div>
+      <div class="absolute -bottom-10 -left-10 opacity-20 text-9xl">
+       💼
+      </div>
+      <div class="relative z-10">
+       <div class="inline-block mb-3 bg-red-500 text-white px-4 py-1 rounded-full text-sm font-bold animate-pulse">
+        🔥 HOT DEAL
+       </div>
+       <h2 id="ad-title" class="text-4xl md:text-5xl font-black mb-3 drop-shadow-lg">🎯 Reklam Alanı</h2>
+       <p id="ad-desc" class="text-lg md:text-xl mb-2 font-semibold drop-shadow">İlk reklamınızı ekleyin</p>
+       <p id="ad-package" class="text-sm mb-3 opacity-90">Paket: <strong id="ad-pkg">Premium</strong></p>
+       <p id="ad-countdown" class="text-sm mb-5 opacity-85">⏱️ Kalan Süre: <strong id="countdown-text">--</strong></p>
+       <div class="flex gap-3 justify-center items-center">
+        <button id="ad-btn" onclick="visitCurrentAdWebsite()" class="bg-white text-purple-600 px-8 py-3 rounded-lg font-bold text-lg hover:bg-yellow-100 transition transform hover:scale-110 shadow-xl hover:shadow-2xl">✨ Ziyaret Et →</button> <button id="ads-count-btn" onclick="openAdsList()" class="bg-yellow-400 text-purple-900 px-6 py-3 rounded-lg font-bold text-lg hover:bg-yellow-300 transition transform hover:scale-110 shadow-xl hover:shadow-2xl">📋 <span id="ads-count">0</span> Reklam</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Pricing Section -->
+   <section class="bg-gradient-to-b from-gray-50 to-gray-100 py-12 border-b">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold text-gray-800 mb-2">💰 Reklam Paketleri &amp; Fiyatlandırma</h2>
+      <p class="text-gray-600">İşletmenizi binlerce müşteriye tanıtın!</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- 2 Gün Test Paketi (ÜCRETSİZ) -->
+      <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition p-6 border-2 border-red-300 relative overflow-hidden">
+       <div class="absolute top-0 right-0 bg-red-500 text-white px-3 py-1 text-xs font-bold">
+        🎁 ÜCRETSİZ
+       </div>
+       <div class="text-center mb-4">
+        <div class="inline-block bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold mb-2">
+         🎉 TEST
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">⚡ 2 Gün Test</h3>
+        <p class="text-3xl font-black text-red-600">₺0</p>
+        <p class="text-sm text-gray-500">2 Gün</p>
+       </div>
+       <ul class="space-y-2 mb-6 text-sm text-gray-600">
+        <li>✅ Billboard'da görünüm</li>
+        <li>✅ 5 saatte 1 döner</li>
+        <li>✅ Ücretsiz test</li>
+        <li>✅ Ödeme yok</li>
+       </ul><button onclick="handleFreePackage('2-days')" class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition font-semibold">🎁 Hemen Başla</button>
+      </div><!-- 1 Hafta Paketi (ÜCRETSİZ) -->
+      <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition p-6 border-2 border-green-200">
+       <div class="text-center mb-4">
+        <div class="inline-block bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold mb-2">
+         ⭐ POPÜLER + ÜCRETSİZ
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">🚀 1 Hafta Test</h3>
+        <p class="text-3xl font-black text-green-600">₺0</p>
+        <p class="text-sm text-gray-500">1 Hafta</p>
+       </div>
+       <ul class="space-y-2 mb-6 text-sm text-gray-600">
+        <li>✅ Billboard'da görünüm</li>
+        <li>✅ 4 saatte 1 döner</li>
+        <li>✅ Ücretsiz test</li>
+        <li>✅ Email desteği</li>
+       </ul><button onclick="handleFreePackage('1-week')" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition font-semibold">🎁 Hemen Başla</button>
+      </div><!-- 1 Ay Paketi -->
+      <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition p-6 border-2 border-purple-200">
+       <div class="text-center mb-4">
+        <div class="inline-block bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-bold mb-2">
+         🎯 EN ÇOK SEÇİLEN
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">💎 Premium</h3>
+        <p class="text-3xl font-black text-purple-600">250 TL</p>
+        <p class="text-sm text-gray-500">1 Ay (30 Gün)</p>
+       </div>
+       <ul class="space-y-2 mb-6 text-sm text-gray-600">
+        <li>✅ Billboard'da görünüm</li>
+        <li>✅ 3 saatte 1 döner</li>
+        <li>✅ Maksimum maruz kalış</li>
+        <li>✅ 24/7 destek</li>
+       </ul><button onclick="goDirectToPayment('1-month', 250)" class="w-full bg-purple-500 text-white py-2 rounded-lg hover:bg-purple-600 transition font-semibold">Seç</button>
+      </div><!-- Sürekli Paketi -->
+      <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition p-6 border-2 border-yellow-200">
+       <div class="text-center mb-4">
+        <div class="inline-block bg-yellow-500 text-white px-3 py-1 rounded-full text-xs font-bold mb-2">
+         👑 ULTIMATE
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">🔥 Sürekli</h3>
+        <p class="text-3xl font-black text-yellow-600">500 TL</p>
+        <p class="text-sm text-gray-500">Süresi Yok</p>
+       </div>
+       <ul class="space-y-2 mb-6 text-sm text-gray-600">
+        <li>✅ Billboard'da görünüm</li>
+        <li>✅ Süresi bitmiyor</li>
+        <li>✅ VIP etiket 👑</li>
+        <li>✅ Özel destek</li>
+       </ul><button onclick="goDirectToPayment('permanent', 500)" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition font-semibold">Seç</button>
+      </div>
+     </div><!-- Özellikleri Karşılaştırma -->
+     <div class="mt-12 bg-white rounded-lg shadow-md p-6 overflow-x-auto">
+      <h3 class="text-xl font-bold text-gray-800 mb-6">📊 Paketleri Karşılaştır</h3>
+      <table class="w-full text-sm">
+       <thead class="bg-gray-100 border-b-2 border-gray-300">
+        <tr>
+         <th class="text-left px-4 py-3 font-bold">Özellik</th>
+         <th class="text-center px-4 py-3 font-bold">2 Gün Test<br><span class="text-xs text-red-600 font-bold">ÜCRETSİZ</span></th>
+         <th class="text-center px-4 py-3 font-bold">1 Hafta Test<br><span class="text-xs text-green-600 font-bold">ÜCRETSİZ</span></th>
+         <th class="text-center px-4 py-3 font-bold">Premium<br><span class="text-xs text-gray-500">250 TL</span></th>
+         <th class="text-center px-4 py-3 font-bold">Sürekli<br><span class="text-xs text-gray-500">500 TL</span></th>
+        </tr>
+       </thead>
+       <tbody class="divide-y">
+        <tr>
+         <td class="px-4 py-3 font-semibold">Reklam Süresi</td>
+         <td class="text-center">2 Gün</td>
+         <td class="text-center">1 Hafta</td>
+         <td class="text-center">1 Ay</td>
+         <td class="text-center">∞ Sürekli</td>
+        </tr>
+        <tr class="bg-gray-50">
+         <td class="px-4 py-3 font-semibold">Döner (Sırası Dönme)</td>
+         <td class="text-center">6 saatte</td>
+         <td class="text-center">4 saatte</td>
+         <td class="text-center">3 saatte</td>
+         <td class="text-center">2 saatte</td>
+        </tr>
+        <tr>
+         <td class="px-4 py-3 font-semibold">Toplam Maruz Kalış</td>
+         <td class="text-center">96</td>
+         <td class="text-center">336</td>
+         <td class="text-center">1.200</td>
+         <td class="text-center">∞ Sınırsız</td>
+        </tr>
+        <tr class="bg-gray-50">
+         <td class="px-4 py-3 font-semibold">Billboard Görünüm</td>
+         <td class="text-center">✅</td>
+         <td class="text-center">✅</td>
+         <td class="text-center">✅</td>
+         <td class="text-center">✅</td>
+        </tr>
+        <tr>
+         <td class="px-4 py-3 font-semibold">Email Desteği</td>
+         <td class="text-center">❌</td>
+         <td class="text-center">✅</td>
+         <td class="text-center">✅</td>
+         <td class="text-center">✅</td>
+        </tr>
+        <tr class="bg-gray-50">
+         <td class="px-4 py-3 font-semibold">Müşteri Desteği</td>
+         <td class="text-center">❌</td>
+         <td class="text-center">İş saatleri</td>
+         <td class="text-center">24/7</td>
+         <td class="text-center">24/7 VIP</td>
+        </tr>
+        <tr>
+         <td class="px-4 py-3 font-semibold">Ödeme</td>
+         <td class="text-center text-red-600 font-bold">Yok 🎁</td>
+         <td class="text-center text-green-600 font-bold">Yok 🎁</td>
+         <td class="text-center">250 TL</td>
+         <td class="text-center">500 TL</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </section><!-- Payment Methods Section -->
+   <section class="bg-white py-12 border-b">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold text-gray-800 mb-2">💳 Ödeme Yöntemleri</h2>
+      <p class="text-gray-600">Güvenli ve hızlı ödeme seçenekleri</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8"><!-- Türkiye Ödeme Yöntemleri -->
+      <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-8 border-2 border-blue-300">
+       <h3 class="text-2xl font-bold text-blue-800 mb-6 flex items-center gap-2"><i data-lucide="credit-card" style="width: 28px; height: 28px;"></i> Türkiye'de Ödeme</h3>
+       <div class="space-y-4">
+        <div class="bg-white rounded-lg p-4 shadow-sm hover:shadow-md transition">
+         <div class="flex items-start gap-3"><i data-lucide="banknote" style="width: 24px; height: 24px; color: #10b981;"></i>
+          <div>
+           <h4 class="font-bold text-gray-800 mb-1">Havale / EFT</h4>
+           <p class="text-sm text-gray-600">Banka Adı: XYZ Bank</p>
+           <p class="text-sm text-gray-600">IBAN: TR12 1234 1234 1234 1234 1234</p>
+           <p class="text-sm text-gray-600 font-semibold mt-1">Şube Kodu: 0001</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white rounded-lg p-4 shadow-sm hover:shadow-md transition">
+         <div class="flex items-start gap-3"><i data-lucide="smartphone" style="width: 24px; height: 24px; color: #f59e0b;"></i>
+          <div>
+           <h4 class="font-bold text-gray-800 mb-1">Sanal Cüzdan</h4>
+           <p class="text-sm text-gray-600">Param, Cepteplus, Paysera, Enpara</p>
+           <p class="text-sm text-gray-600 font-semibold mt-1">Anında Ödeme ✓</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white rounded-lg p-4 shadow-sm hover:shadow-md transition">
+         <div class="flex items-start gap-3"><i data-lucide="wallet" style="width: 24px; height: 24px; color: #ef4444;"></i>
+          <div>
+           <h4 class="font-bold text-gray-800 mb-1">Kredi Kartı</h4>
+           <p class="text-sm text-gray-600">Visa, Mastercard, American Express</p>
+           <p class="text-sm text-gray-600 font-semibold mt-1">3D Secure ile Güvenli ✓</p>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="mt-6 bg-blue-100 border border-blue-400 rounded-lg p-4">
+        <p class="text-sm text-blue-900"><strong>💡 Bilgi:</strong> Havale için lütfen referans numarası yazınız.</p>
+       </div>
+      </div><!-- Uluslararası Ödeme Yöntemleri -->
+      <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-8 border-2 border-green-300">
+       <h3 class="text-2xl font-bold text-green-800 mb-6 flex items-center gap-2"><i data-lucide="globe" style="width: 28px; height: 28px;"></i> Uluslararası Ödeme</h3>
+       <div class="space-y-4">
+        <div class="bg-white rounded-lg p-4 shadow-sm hover:shadow-md transition">
+         <div class="flex items-start gap-3"><i data-lucide="credit-card" style="width: 24px; height: 24px; color: #1f2937;"></i>
+          <div>
+           <h4 class="font-bold text-gray-800 mb-1">PayPal</h4>
+           <p class="text-sm text-gray-600">E-cüzdan ile kolay ödeme</p>
+           <p class="text-sm text-gray-600 font-semibold mt-1">200+ Ülkede Geçerli ✓</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white rounded-lg p-4 shadow-sm hover:shadow-md transition">
+         <div class="flex items-start gap-3"><i data-lucide="zap" style="width: 24px; height: 24px; color: #3b82f6;"></i>
+          <div>
+           <h4 class="font-bold text-gray-800 mb-1">Stripe</h4>
+           <p class="text-sm text-gray-600">Kredi kartı, Apple Pay, Google Pay</p>
+           <p class="text-sm text-gray-600 font-semibold mt-1">Anında Onay ✓</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white rounded-lg p-4 shadow-sm hover:shadow-md transition">
+         <div class="flex items-start gap-3"><i data-lucide="coins" style="width: 24px; height: 24px; color: #f59e0b;"></i>
+          <div>
+           <h4 class="font-bold text-gray-800 mb-1">Transferwise / Wise</h4>
+           <p class="text-sm text-gray-600">Düşük ücretli uluslararası transfer</p>
+           <p class="text-sm text-gray-600 font-semibold mt-1">Gerçek Kur ✓</p>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="mt-6 bg-green-100 border border-green-400 rounded-lg p-4">
+        <p class="text-sm text-green-900"><strong>🌍 Not:</strong> USD / EUR cinsinden ödeme kabul edilir.</p>
+       </div>
+      </div>
+     </div><!-- Payment Info Cards -->
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-lg p-6 border border-yellow-300">
+       <div class="flex items-center gap-3 mb-3"><i data-lucide="shield-check" style="width: 24px; height: 24px; color: #ca8a04;"></i>
+        <h4 class="font-bold text-yellow-900">100% Güvenli</h4>
+       </div>
+       <p class="text-sm text-yellow-800">Tüm işlemler şifreli bağlantı üzerinden yapılır.</p>
+      </div>
+      <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-6 border border-purple-300">
+       <div class="flex items-center gap-3 mb-3"><i data-lucide="zap" style="width: 24px; height: 24px; color: #a855f7;"></i>
+        <h4 class="font-bold text-purple-900">Hızlı İşlem</h4>
+       </div>
+       <p class="text-sm text-purple-800">Havale dışındaki tüm ödeme yöntemleri anında işlem görmektedir.</p>
+      </div>
+      <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-lg p-6 border border-red-300">
+       <div class="flex items-center gap-3 mb-3"><i data-lucide="headphones" style="width: 24px; height: 24px; color: #dc2626;"></i>
+        <h4 class="font-bold text-red-900">7/24 Destek</h4>
+       </div>
+       <p class="text-sm text-red-800">Ödeme konusunda soru veya sorun için bize ulaşın +90 538 445 06 48.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Search & Filter -->
+   <section class="bg-gray-100 py-6 border-b">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-4"><input type="text" id="searchInput" placeholder="İşletme adı ara..." class="px-4 py-2 rounded-lg border border-gray-300 w-full focus:ring-2 focus:ring-blue-500 outline-none"> <select id="cityFilter" class="px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"> <option value="">Tüm Şehirler</option> </select> <select id="categoryFilter" class="px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"> <option value="">Tüm Kategoriler</option> <option value="Teknoloji">Teknoloji</option> <option value="Gıda">Gıda</option> <option value="Turizm">Turizm</option> <option value="Sağlık">Sağlık</option> <option value="Eğitim">Eğitim</option> <option value="Diğer">Diğer</option> </select>
+     </div>
+    </div>
+   </section><!-- Add Business Form -->
+   <div id="formModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-96 overflow-y-auto">
+     <div class="sticky top-0 bg-blue-600 text-white px-6 py-4 flex justify-between items-center">
+      <h2 class="text-xl font-bold">➕ Yeni İşletme Ekle</h2><button onclick="toggleForm()" class="text-2xl">✕</button>
+     </div>
+     <form id="businessForm" class="p-6 space-y-4">
+      <div class="grid grid-cols-2 gap-4"><input type="text" id="formName" placeholder="Ad Soyad" required class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"> <input type="text" id="formBusinessName" placeholder="İşletme Adı" required class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"> <input type="phone" id="formPhone" placeholder="Telefon" required class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"> <input type="email" id="formEmail" placeholder="E-mail" class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"> <select id="formCity" required class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"> <option value="">Şehir Seç</option> <option value="İstanbul">İstanbul</option> <option value="Ankara">Ankara</option> <option value="İzmir">İzmir</option> <option value="Bursa">Bursa</option> <option value="Antalya">Antalya</option> </select> <select id="formCategory" required class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"> <option value="">Kategori Seç</option> <option value="Teknoloji">Teknoloji</option> <option value="Gıda">Gıda</option> <option value="Turizm">Turizm</option> <option value="Sağlık">Sağlık</option> <option value="Eğitim">Eğitim</option> <option value="Diğer">Diğer</option> </select>
+      </div><input type="text" id="formAddress" placeholder="Adres" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+      <div class="grid grid-cols-2 gap-4"><input type="text" id="formLatitude" placeholder="Enlem (opsiyonel)" class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"> <input type="text" id="formLongitude" placeholder="Boylam (opsiyonel)" class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+      </div><textarea id="formDescription" placeholder="Açıklama" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></textarea> <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition">Kaydet</button>
+     </form>
+    </div>
+   </div><!-- Ads Manager Panel -->
+   <div id="adsPanel" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-96 overflow-y-auto">
+     <div class="sticky top-0 bg-yellow-500 text-white px-6 py-4 flex justify-between items-center">
+      <h2 class="text-xl font-bold">📢 Reklam Yöneticisi</h2><button onclick="toggleAdsPanel()" class="text-2xl">✕</button>
+     </div>
+     <form id="adsForm" class="p-6 space-y-4"><input type="text" id="adCompanyName" placeholder="Şirket Adı" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-yellow-500 outline-none"> <input type="text" id="adTitle" placeholder="Reklam Başlığı" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-yellow-500 outline-none"> <textarea id="adDescription" placeholder="Reklam Açıklaması" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-yellow-500 outline-none"></textarea> <input type="url" id="adWebsite" placeholder="Web Sitesi (URL)" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-yellow-500 outline-none"> <select id="adPackage" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-yellow-500 outline-none"> <option value="2-days">2 Gün Test - ÜCRETSİZ 🎁</option> <option value="1-week">1 Hafta Test - ÜCRETSİZ 🎁</option> <option value="1-month">1 Ay (250 TL)</option> <option value="permanent">Sürekli (500 TL)</option> </select> <button type="submit" class="w-full bg-yellow-500 text-white py-2 rounded-lg font-semibold hover:bg-yellow-600 transition">Reklam Yükle</button>
+     </form>
+    </div>
+   </div><!-- Payment Modal -->
+   <div id="paymentModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full overflow-y-auto max-h-96">
+     <div class="sticky top-0 bg-green-600 text-white px-6 py-4 flex justify-between items-center">
+      <h2 class="text-xl font-bold">💳 Ödeme İşlemi</h2><button onclick="closePaymentModal()" class="text-2xl">✕</button>
+     </div>
+     <div class="p-6 space-y-6">
+      <div class="bg-green-50 border-2 border-green-300 rounded-lg p-4">
+       <p class="text-sm text-gray-700 mb-3"><strong>📢 Reklam Bilgisi:</strong></p>
+       <p id="paymentAdTitle" class="text-lg font-bold text-green-700 mb-2">Reklam Başlığı</p>
+       <div class="grid grid-cols-2 gap-3 text-sm">
+        <div>
+         <strong>Paket:</strong> <span id="paymentPackage">-</span>
+        </div>
+        <div>
+         <strong>Fiyat:</strong> <span id="paymentPrice" class="text-green-600 font-bold">-</span>
+        </div>
+       </div>
+      </div>
+      <div class="bg-blue-50 border-2 border-blue-300 rounded-lg p-4">
+       <p class="text-sm text-gray-700 mb-3"><strong>🏦 Banka Bilgisi:</strong></p>
+       <div class="bg-white rounded p-4 space-y-3 text-sm border border-blue-200">
+        <div class="pb-3 border-b border-gray-200">
+         <p class="text-gray-600"><strong>Banka Adı:</strong> XYZ Bank</p>
+        </div>
+        <div class="pb-3 border-b border-gray-200">
+         <p class="text-gray-600 mb-2"><strong>IBAN:</strong></p>
+         <div class="flex gap-2 items-center">
+          <code id="ibanCode" class="bg-gray-100 px-3 py-2 rounded font-mono flex-1 border border-gray-300 text-base font-bold">TR12 1234 1234 1234 1234 1234</code> <button type="button" onclick="copyToClipboard('ibanCode')" class="bg-blue-500 text-white px-3 py-2 rounded text-xs font-bold hover:bg-blue-600 whitespace-nowrap">📋 Kopyala</button>
+         </div>
+        </div>
+        <div>
+         <p class="text-gray-600"><strong>Şube Kodu:</strong> 0001</p>
+        </div>
+        <div class="bg-yellow-50 rounded p-3 border border-yellow-200 mt-3">
+         <p class="text-xs text-yellow-900"><strong>⚠️ ÖNEMLİ:</strong> Havale/EFT yaparken açıklama kısmına aşağıdaki referans kodunu yazınız!</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-purple-50 border-2 border-purple-300 rounded-lg p-4">
+       <p class="text-sm text-gray-700 mb-3"><strong>🔐 Referans Kodu (Havale/Kredi Kartı için):</strong></p>
+       <div class="bg-white rounded p-3 flex gap-2 items-center border border-purple-200">
+        <code id="refCodeDisplay" class="bg-gray-100 px-3 py-2 rounded font-bold font-mono flex-1 border border-gray-300 text-base">REF-xxxxx</code> <button type="button" onclick="copyToClipboard('refCodeDisplay')" class="bg-purple-600 text-white px-3 py-2 rounded text-xs font-bold hover:bg-purple-700 whitespace-nowrap">📋 Kopyala</button>
+       </div>
+       <p class="text-xs text-gray-600 mt-2">💡 Havale/EFT yapıyorsanız bu kodu açıklama kısmına yazınız</p>
+      </div>
+      <div class="space-y-4">
+       <div>
+        <label class="block text-sm font-bold mb-3">📌 Ödeme Şeklini Seçiniz *</label>
+        <div class="grid grid-cols-1 gap-3"><label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-green-500 hover:bg-green-50 transition"> <input type="radio" name="paymentMethod" value="transfer" checked class="w-5 h-5 cursor-pointer">
+          <div class="flex-1"><span class="text-sm font-bold block">💳 Havale / EFT</span> <span class="text-xs text-gray-500">Banka hesabına transfer yapın</span>
+          </div></label> <label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition"> <input type="radio" name="paymentMethod" value="card" class="w-5 h-5 cursor-pointer">
+          <div class="flex-1"><span class="text-sm font-bold block">🏦 Kredi Kartı</span> <span class="text-xs text-gray-500">Visa, Mastercard, Amex</span>
+          </div></label> <label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-purple-500 hover:bg-purple-50 transition"> <input type="radio" name="paymentMethod" value="wallet" class="w-5 h-5 cursor-pointer">
+          <div class="flex-1"><span class="text-sm font-bold block">📱 E-Cüzdan</span> <span class="text-xs text-gray-500">PayPal, Wise, Param vb.</span>
+          </div></label>
+        </div>
+       </div>
+       <div id="paymentNote" class="bg-blue-50 border border-blue-200 rounded p-4">
+        <p class="text-xs text-blue-900"><strong>💡 Havale/EFT seçtiyseniz:</strong> Aşağıda banka bilgileri ve referans kodunuz bulunmaktadır. Referans kodu açıklama kısmına yazınız.</p>
+       </div><button type="button" onclick="completePayment()" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition text-base">✅ Ödemeyi Tamamla</button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Admin Panel -->
+   <div id="adminPanel" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-96 overflow-y-auto">
+     <div class="sticky top-0 bg-red-600 text-white px-6 py-4 flex justify-between items-center">
+      <h2 class="text-xl font-bold">🔐 Admin Paneli - Onay Bekleyen Reklamlar</h2><button onclick="toggleAdminPanel()" class="text-2xl">✕</button>
+     </div>
+     <div id="pendingAdsList" class="p-6 space-y-4">
+      <p class="text-gray-500 text-center">Yükleniyor...</p>
+     </div>
+    </div>
+   </div><!-- WhatsApp Modal -->
+   <div id="whatsappModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-md w-full">
+     <div class="bg-green-500 text-white px-6 py-4 flex justify-between items-center">
+      <h2 class="text-lg font-bold">💬 WhatsApp Mesaj</h2><button onclick="closeWhatsAppModal()" class="text-2xl">✕</button>
+     </div>
+     <form id="whatsappForm" class="p-6 space-y-4"><input type="text" id="whatsappBusiness" placeholder="İşletme Adı" disabled class="w-full px-4 py-2 border rounded-lg bg-gray-100"> <input type="text" id="whatsappName" placeholder="Adınız" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none"> <textarea id="whatsappMessage" placeholder="Mesajınız" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none"></textarea> <button type="submit" class="w-full bg-green-500 text-white py-2 rounded-lg font-semibold hover:bg-green-600 transition">Gönder</button>
+     </form>
+    </div>
+   </div><!-- Contact Modal -->
+   <div id="contactModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-md w-full">
+     <div class="bg-purple-600 text-white px-6 py-4 flex justify-between items-center">
+      <h2 id="contactTitle" class="text-lg font-bold">📧 Bizimle İletişim</h2><button onclick="closeContactModal()" class="text-2xl">✕</button>
+     </div>
+     <form id="contactForm" class="p-6 space-y-4"><input type="text" id="contactName" placeholder="Adınız" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 outline-none"> <textarea id="contactMessage" placeholder="Mesajınız" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 outline-none"></textarea> <button type="submit" class="w-full bg-purple-600 text-white py-2 rounded-lg font-semibold hover:bg-purple-700 transition">Gönder</button>
+     </form>
+    </div>
+   </div><!-- Map Modal -->
+   <div id="mapModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full">
+     <div class="bg-blue-600 text-white px-6 py-4 flex justify-between items-center">
+      <h2 class="text-xl font-bold">🗺️ Konum Haritası</h2><button onclick="closeMapModal()" class="text-2xl">✕</button>
+     </div>
+     <div id="mapContainer" class="w-full h-96 bg-gray-200 flex items-center justify-center">
+      <p class="text-gray-600">Harita yükleniyor...</p>
+     </div>
+    </div>
+   </div><!-- Businesses Grid -->
+   <section class="max-w-7xl mx-auto px-4 py-8">
+    <div id="businessGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+     <div class="col-span-full text-center py-12 text-gray-500">
+      <p class="text-lg">İşletme yükleniyor...</p>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-gray-800 text-white py-8 border-t">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+     <p>© 2026 Türkiye İş Rehberi - Tüm Hakları Saklıdır</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    let allBusinesses = [];
+    let allAds = [];
+    let currentAdIndex = 0;
+    let adRotationInterval;
+
+    // Element SDK Configuration
+    const defaultConfig = {
+      site_title: "🏢 Türkiye İş Rehberi",
+      hero_title: "Türkiye'nin En Büyük İşletme Rehberi",
+      hero_subtitle: "İşletmeni ekle, müşterilere ulaş!",
+      footer_text: "© 2026 Türkiye İş Rehberi"
+    };
+
+    let config = { ...defaultConfig };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = newConfig;
+          document.querySelector('h1').textContent = config.site_title || defaultConfig.site_title;
+          document.querySelector('footer p').textContent = config.footer_text || defaultConfig.footer_text;
+        },
+        mapToCapabilities: () => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: () => new Map([
+          ["site_title", config.site_title],
+          ["footer_text", config.footer_text]
+        ])
+      });
+    }
+
+    // Data SDK Handler
+    const dataHandler = {
+      onDataChanged(data) {
+        allBusinesses = data.filter(d => d.business_name);
+        allAds = data.filter(d => d.ad_package);
+        updateFilterOptions();
+        applyFilters();
+        rotateAds();
+      }
+    };
+
+    // Initialize Data SDK
+    (async () => {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) console.error("Data SDK error:", result.error);
+      }
+    })();
+
+    // UI Functions
+    function toggleForm() {
+      document.getElementById('formModal').classList.toggle('hidden');
+    }
+
+    function toggleAdsPanel() {
+      document.getElementById('adsPanel').classList.toggle('hidden');
+    }
+
+    function toggleAdminPanel() {
+      document.getElementById('adminPanel').classList.toggle('hidden');
+      refreshPendingAds();
+    }
+
+    function closePaymentModal() {
+      document.getElementById('paymentModal').classList.add('hidden');
+    }
+
+    function closeMapModal() {
+      document.getElementById('mapModal').classList.add('hidden');
+    }
+
+    function openWhatsAppForm(phone, businessName) {
+      document.getElementById('whatsappName').value = '';
+      document.getElementById('whatsappMessage').value = 'Reklam vermek istiyorum. Bilgi alabilir miyim?';
+      document.getElementById('whatsappForm').dataset.phone = phone.replace(/\D/g, '');
+      document.getElementById('whatsappModal').classList.remove('hidden');
+    }
+
+    function closeWhatsAppModal() {
+      document.getElementById('whatsappModal').classList.add('hidden');
+    }
+
+    function openContactForm(type, contact) {
+      const contactName = type === 'WhatsApp' ? 'WhatsApp' : 'Email';
+      const contactIcon = type === 'WhatsApp' ? '💬' : '📧';
+      document.getElementById('contactTitle').textContent = `${contactIcon} Bizimle İletişim (${contactName})`;
+      document.getElementById('contactForm').dataset.type = type;
+      document.getElementById('contactForm').dataset.contact = contact;
+      document.getElementById('contactName').value = '';
+      document.getElementById('contactMessage').value = '';
+      document.getElementById('contactModal').classList.remove('hidden');
+    }
+
+    function closeContactModal() {
+      document.getElementById('contactModal').classList.add('hidden');
+    }
+
+    document.getElementById('businessForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const isLoading = e.target.querySelector('button[type="submit"]');
+      isLoading.disabled = true;
+      isLoading.textContent = 'Kaydediliyor...';
+
+      const businessData = {
+        name: document.getElementById('formName').value,
+        business_name: document.getElementById('formBusinessName').value,
+        phone: document.getElementById('formPhone').value,
+        email: document.getElementById('formEmail').value,
+        city: document.getElementById('formCity').value,
+        category: document.getElementById('formCategory').value,
+        address: document.getElementById('formAddress').value,
+        latitude: document.getElementById('formLatitude').value,
+        longitude: document.getElementById('formLongitude').value,
+        description: document.getElementById('formDescription').value,
+        created_at: new Date().toISOString()
+      };
+
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create(businessData);
+        if (result.isOk) {
+          e.target.reset();
+          toggleForm();
+        } else {
+          alert('Hata: ' + result.error.message);
+        }
+      }
+      isLoading.disabled = false;
+      isLoading.textContent = 'Kaydet';
+    });
+
+    document.getElementById('adsForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const isLoading = e.target.querySelector('button[type="submit"]');
+      isLoading.disabled = true;
+      isLoading.textContent = 'Yükleniyor...';
+
+      const selectedPackage = document.getElementById('adPackage').value;
+      
+      // 2 gün veya 1 hafta paketi seçilirse ücretsiz, direkt aktif yap
+      const isFreePackage = selectedPackage === '2-days' || selectedPackage === '1-week';
+
+      const adsData = {
+        business_name: document.getElementById('adCompanyName').value,
+        ad_title: document.getElementById('adTitle').value,
+        ad_desc: document.getElementById('adDescription').value,
+        ad_website: document.getElementById('adWebsite').value,
+        ad_package: selectedPackage,
+        ad_status: isFreePackage ? 'active' : 'pending', // Ücretsiz ise hemen aktif
+        ad_start_date: new Date().toISOString(),
+        created_at: new Date().toISOString()
+      };
+
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create(adsData);
+        if (result.isOk) {
+          e.target.reset();
+          toggleAdsPanel();
+          
+          if (isFreePackage) {
+            // Ücretsiz paket: Direkt başarı mesajı
+            const days = selectedPackage === '2-days' ? '2 gün' : '1 hafta';
+            alert(`🎉 Reklam başarıyla yüklendi!\n\n✅ ${days} ücretsiz reklam testi aktif edildi.\n\nBillboard\'da görüntülenmeye başlanacaktır!`);
+          } else {
+            // Ücretli paket: Ödeme ekranı
+            showPaymentScreen(adsData);
+          }
+        } else {
+          alert('Hata: ' + result.error.message);
+        }
+      }
+      isLoading.disabled = false;
+      isLoading.textContent = 'Reklam Yükle';
+    });
+
+    // Payment Form Submission
+    document.getElementById('paymentModal')?.addEventListener('change', (e) => {
+      if (e.target.name === 'paymentMethod') {
+        const method = e.target.value;
+        const noteDiv = document.getElementById('paymentNote');
+        
+        const notes = {
+          transfer: '💡 <strong>Havale/EFT:</strong> Banka bilgilerini yukarıda görebilirsiniz. Lütfen referans kodunu açıklama kısmına yazınız.',
+          card: '💳 <strong>Kredi Kartı:</strong> Güvenli ödeme yöntemidir. Sayfayı kapatmayınız, yönlendirileceksiniz.',
+          wallet: '📱 <strong>E-Cüzdan:</strong> PayPal, Wise veya benzeri hizmetleri kullanarak ödeme yapabilirsiniz.'
+        };
+        
+        noteDiv.innerHTML = `<p class="text-xs text-blue-900">${notes[method]}</p>`;
+      }
+    });
+
+    // Payment Completion
+    document.getElementById('paymentModal')?.addEventListener('submit', (e) => {
+      if (e.target.id === 'paymentForm') {
+        e.preventDefault();
+        const method = document.querySelector('input[name="paymentMethod"]:checked')?.value;
+        
+        if (!method) {
+          alert('Lütfen ödeme yöntemini seçiniz!');
+          return;
+        }
+
+        if (method === 'transfer') {
+          alert('✅ Havale/EFT talimatları gönderildi. Lütfen referans kodu ile ödeme yapınız.');
+        } else if (method === 'card') {
+          alert('💳 Kredi kartı sayfasına yönlendiriliyorsunuz...');
+          // Gerçek sistemde ödeme gateway\'e yönlendirme yapılır
+        } else if (method === 'wallet') {
+          alert('📱 E-cüzdan ödeme sayfasına yönlendiriliyorsunuz...');
+        }
+        
+        closePaymentModal();
+      }
+    });
+
+    // Payment Screen Göster
+    function showPaymentScreen(adData) {
+      const packagePrices = {
+        '3-days': '50 TL',
+        '1-week': '100 TL',
+        '1-month': '250 TL',
+        'permanent': '500 TL'
+      };
+
+      const refCode = 'REF-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+
+      document.getElementById('paymentAdTitle').textContent = adData.ad_title;
+      document.getElementById('paymentPackage').textContent = adData.ad_package.replace('-', ' ').toUpperCase();
+      document.getElementById('paymentPrice').textContent = packagePrices[adData.ad_package];
+      document.getElementById('paymentRefCode').textContent = refCode;
+      document.getElementById('paymentReferenceInput').placeholder = refCode;
+
+      document.getElementById('paymentModal').classList.remove('hidden');
+    }
+
+    // Admin: Onay Bekleyen Reklamları Göster
+    function refreshPendingAds() {
+      const pendingAds = allAds.filter(ad => ad.ad_status === 'pending');
+      const listDiv = document.getElementById('pendingAdsList');
+
+      if (pendingAds.length === 0) {
+        listDiv.innerHTML = '<p class="text-center text-gray-500">✅ Onay bekleyen reklam yok</p>';
+        return;
+      }
+
+      listDiv.innerHTML = pendingAds.map(ad => `
+        <div class="bg-gray-50 border-2 border-yellow-300 rounded-lg p-4">
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+              <p class="text-xs text-gray-600">Şirket</p>
+              <p class="font-bold">${ad.business_name}</p>
+            </div>
+            <div>
+              <p class="text-xs text-gray-600">Reklam</p>
+              <p class="font-bold">${ad.ad_title}</p>
+            </div>
+            <div>
+              <p class="text-xs text-gray-600">Paket</p>
+              <p class="font-bold">${ad.ad_package.replace('-', ' ').toUpperCase()}</p>
+            </div>
+            <div>
+              <p class="text-xs text-gray-600">Tarih</p>
+              <p class="font-bold">${new Date(ad.created_at).toLocaleDateString('tr-TR')}</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-700 mb-4 pb-4 border-b">${ad.ad_desc}</p>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="approveAd('${ad.__backendId}')" class="bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 font-bold">✅ Onayla</button>
+            <button onclick="rejectAd('${ad.__backendId}')" class="bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 font-bold">❌ Reddet</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Admin: Reklam Onayla
+    async function approveAd(adId) {
+      const ad = allAds.find(a => a.__backendId === adId);
+      if (!ad) return;
+
+      ad.ad_status = 'active';
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.update(ad);
+        if (result.isOk) {
+          alert('✅ Reklam onaylandı! Billboard\'da görüntülenecektir.');
+          refreshPendingAds();
+        } else {
+          alert('❌ Hata: ' + result.error.message);
+        }
+      }
+    }
+
+    // Admin: Reklam Reddet
+    async function rejectAd(adId) {
+      const ad = allAds.find(a => a.__backendId === adId);
+      if (!ad) return;
+
+      if (window.dataSdk) {
+        const result = await window.dataSdk.delete(ad);
+        if (result.isOk) {
+          alert('🗑️ Reklam silindi.');
+          refreshPendingAds();
+        } else {
+          alert('❌ Hata: ' + result.error.message);
+        }
+      }
+    }
+    document.getElementById('whatsappForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = e.target.dataset.phone;
+      const name = document.getElementById('whatsappName').value;
+      const message = document.getElementById('whatsappMessage').value;
+      const businessName = document.getElementById('whatsappBusiness').value;
+      
+      const fullMessage = encodeURIComponent(`Merhaba ${businessName},\n\nAdım: ${name}\n\n${message}`);
+      window.open(`https://wa.me/${phone}?text=${fullMessage}`, '_blank', 'noopener,noreferrer');
+      
+      closeWhatsAppModal();
+    });
+
+    // Contact Form Submission (Bizim İletişim)
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = e.target.dataset.type;
+      const contact = e.target.dataset.contact;
+      const name = document.getElementById('contactName').value;
+      const message = document.getElementById('contactMessage').value;
+
+      if (type === 'WhatsApp') {
+        // WhatsApp üzerinden gönder
+        const phone = '905384450648'; // Türkiye formatında
+        const fullMessage = encodeURIComponent(`Merhaba,\n\nAdım: ${name}\n\nMesaj: ${message}`);
+        window.open(`https://wa.me/${phone}?text=${fullMessage}`, '_blank', 'noopener,noreferrer');
+      } else if (type === 'Email') {
+        // Email açılır
+        const subject = encodeURIComponent('Bizimle İletişim');
+        const body = encodeURIComponent(`Adım: ${name}\n\nMesaj:\n${message}`);
+        window.location.href = `mailto:${contact}?subject=${subject}&body=${body}`;
+      }
+
+      closeContactModal();
+    });
+
+    // Filter Functions
+    function updateFilterOptions() {
+      const cities = [...new Set(allBusinesses.map(b => b.city))].sort();
+      const citySelect = document.getElementById('cityFilter');
+      cities.forEach(city => {
+        if (![...citySelect.options].map(o => o.value).includes(city)) {
+          const option = document.createElement('option');
+          option.value = city;
+          option.textContent = city;
+          citySelect.appendChild(option);
+        }
+      });
+    }
+
+    function applyFilters() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const selectedCity = document.getElementById('cityFilter').value;
+      const selectedCategory = document.getElementById('categoryFilter').value;
+
+      const filtered = allBusinesses.filter(b =>
+        (b.business_name.toLowerCase().includes(searchTerm) || b.description.toLowerCase().includes(searchTerm)) &&
+        (!selectedCity || b.city === selectedCity) &&
+        (!selectedCategory || b.category === selectedCategory)
+      );
+
+      renderBusinesses(filtered);
+    }
+
+    function renderBusinesses(businesses) {
+      const grid = document.getElementById('businessGrid');
+      grid.innerHTML = businesses.length === 0
+        ? '<div class="col-span-full text-center py-12 text-gray-500"><p class="text-lg">Sonuç bulunamadı</p></div>'
+        : businesses.map(b => `
+          <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition p-6 border border-gray-200">
+            <h3 class="text-xl font-bold text-blue-600 mb-2">${b.business_name}</h3>
+            <p class="text-gray-600 mb-3">${b.description || 'Açıklama yok'}</p>
+            <div class="text-sm text-gray-500 space-y-1 mb-4">
+              <p>👤 <strong>${b.name}</strong></p>
+              <p>📞 <a href="tel:${b.phone}" class="text-blue-500 hover:underline font-semibold">${b.phone}</a></p>
+              ${b.email ? `<p>📧 <a href="mailto:${b.email}" class="text-blue-500 hover:underline">${b.email}</a></p>` : ''}
+              <p>🏷️ <strong>${b.category}</strong></p>
+              <p>📍 <strong>${b.city}</strong></p>
+              ${b.address ? `<p>🏠 ${b.address}</p>` : ''}
+            </div>
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              ${b.phone ? `<button onclick="openWhatsAppForm('${b.phone}', '${b.business_name}')" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition text-center font-bold text-xs flex items-center justify-center gap-2 h-10">
+                <i data-lucide="message-circle" style="width: 16px; height: 16px;"></i> WhatsApp
+              </button>` : ''}
+              ${b.email ? `<a href="mailto:${b.email}" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition text-center font-bold text-xs flex items-center justify-center gap-2 h-10">
+                <i data-lucide="mail" style="width: 16px; height: 16px;"></i> Email
+              </a>` : ''}
+            </div>
+            <div class="grid grid-cols-2 gap-3 mb-4 pt-2 border-t border-gray-200">
+              <button onclick="openContactForm('WhatsApp', '0538 445 06 48')" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition text-center font-bold text-xs flex items-center justify-center gap-2 h-10">
+                <i data-lucide="phone" style="width: 16px; height: 16px;"></i> Bizim WhatsApp
+              </button>
+              <button onclick="openContactForm('Email', 'mail.gulamine@gmail.com')" class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition text-center font-bold text-xs flex items-center justify-center gap-2 h-10">
+                <i data-lucide="mail" style="width: 16px; height: 16px;"></i> Bizim Email
+              </button>
+              
+            </div>
+            ${b.latitude && b.longitude ? `<button onclick="showMap('${b.latitude}', '${b.longitude}', '${b.business_name}')" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition">🗺️ Haritada Gör</button>` : ''}
+          </div>
+        `).join('');
+    }
+
+    function showMap(lat, lon, name) {
+      const mapModal = document.getElementById('mapModal');
+      const mapContainer = document.getElementById('mapContainer');
+      mapContainer.innerHTML = `
+        <iframe width="100%" height="100%" frameborder="0" src="https://www.openstreetmap.org/export/embed.html?bbox=${parseFloat(lon)-0.01},${parseFloat(lat)-0.01},${parseFloat(lon)+0.01},${parseFloat(lat)+0.01}&layer=mapnik&marker=${lat},${lon}" style="border:0"></iframe>
+      `;
+      mapModal.classList.remove('hidden');
+    }
+
+    // Ads Rotation
+    function rotateAds() {
+      if (allAds.length === 0) {
+        // Varsayılan reklam göster
+        document.getElementById('ad-title').textContent = '🎯 Reklam Alanı';
+        document.getElementById('ad-desc').textContent = 'İlk reklamınızı ekleyin';
+        document.getElementById('ad-pkg').textContent = 'Premium';
+        document.getElementById('countdown-text').textContent = '--';
+        document.getElementById('ads-count').textContent = '0';
+        return;
+      }
+      
+      // Süresi bitmiş reklamları otomatik olarak sil
+      checkAndDeleteExpiredAds();
+      
+      const activeAds = allAds.filter(ad => ad.ad_status === 'active');
+      // Toplam reklam sayısını göster (aktif + onay bekleyenler)
+      document.getElementById('ads-count').textContent = allAds.length;
+      
+      if (activeAds.length === 0) {
+        document.getElementById('ad-title').textContent = '🎯 Reklam Alanı';
+        document.getElementById('ad-desc').textContent = 'İlk reklamınızı ekleyin';
+        document.getElementById('ad-pkg').textContent = 'Premium';
+        document.getElementById('countdown-text').textContent = '--';
+        return;
+      }
+      
+      currentAdIndex = (currentAdIndex + 1) % activeAds.length;
+      const ad = activeAds[currentAdIndex];
+      document.getElementById('ad-title').textContent = ad.ad_title || '🎯 Reklam';
+      document.getElementById('ad-desc').textContent = ad.ad_desc || '';
+      document.getElementById('ad-pkg').textContent = ad.ad_package?.replace('-', ' ').toUpperCase() || 'PREMIUM';
+      
+      // Kalan süre hesapla - ad_package'dan oku
+      const startDate = new Date(ad.ad_start_date);
+      let days = 30; // Default
+      
+      if (ad.ad_package === '2-days') {
+        days = 2;
+      } else if (ad.ad_package === '1-week') {
+        days = 7;
+      } else if (ad.ad_package === '1-month') {
+        days = 30;
+      } else if (ad.ad_package === 'permanent') {
+        days = 999;
+      }
+      
+      const endDate = new Date(startDate.getTime() + days * 24 * 60 * 60 * 1000);
+      const now = new Date();
+      const remaining = Math.max(0, Math.ceil((endDate - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById('countdown-text').textContent = remaining + ' gün';
+      
+      // Geçerli reklamı global olarak sakla
+      window.currentAd = ad;
+    }
+
+    // Süresi bitmiş reklamları otomatik olarak sil
+    async function checkAndDeleteExpiredAds() {
+      for (let ad of allAds) {
+        if (ad.ad_status !== 'active') continue;
+        
+        const startDate = new Date(ad.ad_start_date);
+        let days = 30; // Default
+        
+        if (ad.ad_package === '2-days') {
+          days = 2;
+        } else if (ad.ad_package === '1-week') {
+          days = 7;
+        } else if (ad.ad_package === '1-month') {
+          days = 30;
+        } else if (ad.ad_package === 'permanent') {
+          continue; // Sürekli reklamlar asla silinmez
+        }
+        
+        const endDate = new Date(startDate.getTime() + days * 24 * 60 * 60 * 1000);
+        const now = new Date();
+        
+        if (now >= endDate) {
+          // Reklam süresi bitmiş, sil
+          if (window.dataSdk) {
+            const result = await window.dataSdk.delete(ad);
+            if (result.isOk) {
+              console.log(`✅ Süresi bitmiş reklam otomatik silindi: ${ad.ad_title}`);
+            }
+          }
+        }
+      }
+    }
+
+    function completePayment() {
+      const method = document.querySelector('input[name="paymentMethod"]:checked')?.value;
+      
+      if (!method) {
+        alert('Lütfen ödeme yöntemini seçiniz!');
+        return;
+      }
+
+      if (method === 'transfer') {
+        alert('✅ Havale/EFT talimatları alındı.\n\nReferans kodunuzu kopyalayıp banka işleminize yazınız.\nLütfen bekleyiniz, admin onaylanıyor...');
+      } else if (method === 'card') {
+        alert('💳 Kredi kartı ödeme sayfasına yönlendiriliyorsunuz...\n(Gerçek sistemde gateway\'e bağlanır)');
+      } else if (method === 'wallet') {
+        alert('📱 E-cüzdan ödeme sayfasına yönlendiriliyorsunuz...\n(PayPal/Wise sayfası açılacak)');
+      }
+      
+      closePaymentModal();
+    }
+
+    function visitCurrentAdWebsite() {
+      if (!window.currentAd) return;
+      
+      const ad = window.currentAd;
+      if (ad.ad_website && ad.ad_website.trim() !== '') {
+        window.open(ad.ad_website, '_blank', 'noopener,noreferrer');
+      } else {
+        alert('🚀 Şu anda bu reklam için web sitesi atanmamış. Lütfen daha sonra tekrar deneyin!');
+      }
+    }
+
+    function openAdsList() {
+      const activeAds = allAds.filter(ad => ad.ad_status === 'active');
+      const adsListContent = document.getElementById('adsListContent');
+      
+      if (activeAds.length === 0) {
+        adsListContent.innerHTML = '<p class="text-center text-gray-500 py-6">Şu anda aktif reklam bulunmamaktadır.</p>';
+      } else {
+        adsListContent.innerHTML = activeAds.map(ad => `
+          <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border-2 border-purple-200 hover:shadow-lg transition">
+            <div class="flex justify-between items-start gap-4 mb-3">
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-purple-700">${ad.ad_title}</h3>
+                <p class="text-sm text-gray-600 mt-1">🏢 ${ad.business_name}</p>
+              </div>
+              <span class="bg-purple-600 text-white px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap">
+                ${ad.ad_package.replace('-', ' ').toUpperCase()}
+              </span>
+            </div>
+            <p class="text-sm text-gray-700 mb-4 pb-4 border-b border-purple-200">${ad.ad_desc}</p>
+            <div class="grid grid-cols-2 gap-3">
+              ${ad.ad_website ? `
+                <button onclick="window.open('${ad.ad_website}', '_blank', 'noopener,noreferrer')" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-2 rounded-lg hover:from-purple-700 hover:to-pink-700 transition font-bold text-sm">
+                  🌐 Ziyaret Et
+                </button>
+              ` : `
+                <button disabled class="bg-gray-400 text-white py-2 rounded-lg cursor-not-allowed font-bold text-sm">
+                  🔗 Web sitesi yok
+                </button>
+              `}
+              <button onclick="removeAd('${ad.__backendId}')" class="bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition font-bold text-sm">
+                🗑️ Kaldır
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+      
+      document.getElementById('adsListModal').classList.remove('hidden');
+    }
+
+    async function removeAd(adId) {
+      const ad = allAds.find(a => a.__backendId === adId);
+      if (!ad) return;
+
+      const confirmRemove = confirm(`"${ad.ad_title}" reklamını kaldırmak istediğinize emin misiniz?`);
+      if (!confirmRemove) return;
+
+      if (window.dataSdk) {
+        const result = await window.dataSdk.delete(ad);
+        if (result.isOk) {
+          alert('✅ Reklam kaldırıldı!');
+          openAdsList(); // Listeyi güncelle
+        } else {
+          alert('❌ Hata: ' + result.error.message);
+        }
+      }
+    }
+
+    function closeAdsList() {
+      document.getElementById('adsListModal').classList.add('hidden');
+    }
+
+    function handleFreePackage(packageType) {
+      // Reklam formunu aç
+      document.getElementById('adsPanel').classList.remove('hidden');
+      document.getElementById('adPackage').value = packageType;
+      document.querySelector('#adsForm input[type="text"]:first-of-type').focus();
+    }
+
+    function goDirectToPayment(packageType, price) {
+      const packageNames = {
+        '3-days': '3 Gün',
+        '1-week': '1 Hafta',
+        '1-month': '1 Ay',
+        'permanent': 'Sürekli'
+      };
+
+      const refCode = 'REF-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+
+      // Ödeme modalını güncelle
+      document.getElementById('paymentAdTitle').textContent = 'Reklam Paketi Seçimi';
+      document.getElementById('paymentPackage').textContent = packageNames[packageType];
+      document.getElementById('paymentPrice').textContent = price + ' TL';
+      
+      // Referans kodunu güncelle
+      const refCodeDisplay = document.getElementById('refCodeDisplay');
+      if (refCodeDisplay) {
+        refCodeDisplay.textContent = refCode;
+      }
+
+      // Seçili paketi global olarak sakla
+      window.selectedPaymentPackage = packageType;
+      window.currentRefCode = refCode;
+
+      // Modal aç
+      const paymentModal = document.getElementById('paymentModal');
+      if (paymentModal) {
+        paymentModal.classList.remove('hidden');
+      }
+    }
+
+    function copyToClipboard(elementId) {
+      const element = document.getElementById(elementId);
+      const text = element.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        // Başarılı mesajı göster
+        const button = event.target;
+        const originalText = button.textContent;
+        button.textContent = '✅ Kopyalandı!';
+        button.style.background = '#10b981';
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.style.background = button.id === 'ibanCode' ? '#3b82f6' : '#9333ea';
+        }, 2000);
+      }).catch(() => {
+        alert('Kopyalanamadı, lütfen manuel olarak kopyalayınız.');
+      });
+    }
+
+    // Event Listeners
+    document.getElementById('searchInput')?.addEventListener('input', applyFilters);
+    document.getElementById('cityFilter')?.addEventListener('change', applyFilters);
+    document.getElementById('categoryFilter')?.addEventListener('change', applyFilters);
+
+    // Auto-rotate ads
+    setInterval(rotateAds, 5000);
+
+    // Initialize on load
+    window.addEventListener('load', () => {
+      lucide.createIcons();
+    });
+  </script>
+ <!-- Senin sayfanın diğer içerikleri -->
+
+<!-- İKONLAR (Font Awesome) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- FLOAT MENU -->
+<div class="float-container">
+
+  <!-- ANA BUTON -->
+  <div class="main-btn" onclick="toggleMenu()">
+    <i class="fas fa-comment-dots"></i>
+  </div>
+
+  <!-- ALT BUTONLAR -->
+  <a href="https://wa.me/905384450648text=Merhaba" target="_blank" class="float-btn whatsapp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <a href="tel:+905384450648" class="float-btn phone">
+    <i class="fas fa-phone"></i>
+  </a>
+
+  <a href="mailto:ornek@eposta.com" class="float-btn mail">
+    <i class="fas fa-envelope"></i>
+  </a>
+
+</div>
+
+<style>
+.float-container {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 9999;
+}
+
+.main-btn {
+  width: 60px;
+  height: 60px;
+  background: #2563eb;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+.main-btn:hover {
+  transform: scale(1.1);
+}
+
+.float-btn {
+  width: 50px;
+  height: 50px;
+  margin-top: 10px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 20px;
+  text-decoration: none;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+/* RENKLER */
+.whatsapp { background:#25D366; }
+.phone { background:#10b981; }
+.mail { background:#ef4444; }
+
+/* AÇILINCA */
+.float-container.active .float-btn {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+</style>
+
+<script>
+function toggleMenu() {
+  document.querySelector('.float-container').classList.toggle('active');
+}
+</script>
+<!-- Footer -->
+<footer class="bg-gray-800 text-white py-8 border-t">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+    
+    <!-- İletişim Bilgileri -->
+    <div>
+      <h3 class="text-lg font-bold mb-3">📞 İletişim</h3>
+      <p>Telefon: <a href="tel:+905385550648" class="hover:underline">+90 538 555 06 48</a></p>
+      <p>WhatsApp: <a href="https://wa.me/905385550648" target="_blank" class="hover:underline">Mesaj Gönder</a></p>
+      <p>Email: <a href="mailto:info@isrehberi.com" class="hover:underline">info@isrehberi.com
+
+      </a>
+    </p>
+    </div>
+
+    <!-- Sosyal Medya -->
+    <div>
+      <h3 class="text-lg font-bold mb-3">📲 Sosyal Medya</h3>
+      <a href="https://instagram.com/isrehberi" target="_blank" class="flex items-center gap-2 hover:text-pink-400">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+    </div>
+    </div>
+</footer>
+
+ 
+</body>
+ </html>
